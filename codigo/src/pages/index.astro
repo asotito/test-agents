@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import { teamProfiles } from '../data/team-profiles';
+import type { ApprovedTeamProfile } from '../types/team-profile';
+
+const title = 'Equipo de agentes';
+const hasText = (value: string | undefined): value is string =>
+  typeof value === 'string' && value.trim().length > 0;
+const approvedProfiles = teamProfiles.filter(
+  (profile): profile is ApprovedTeamProfile =>
+    profile.approvalStatus === 'approved' &&
+    hasText(profile.humanName) &&
+    hasText(profile.role) &&
+    hasText(profile.description) &&
+    hasText(profile.limitations),
+);
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Conoce el propósito de esta mini landing informativa sobre el equipo de agentes y sus responsabilidades."
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="border-b border-[#dce2da] bg-[#f8f9f4] px-5 py-4 sm:px-8 lg:px-12">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+        <a class="flex items-center gap-2.5 text-sm font-extrabold tracking-tight no-underline" href="#inicio" aria-label="Agentes, ir al inicio">
+          <span class="size-2.5 rounded-full bg-[#ff875d]" aria-hidden="true"></span>
+          AGENTES / EQUIPO
+        </a>
+        <nav class="flex items-center gap-4 text-xs font-semibold text-[#65716b] sm:gap-7 sm:text-sm" aria-label="Navegación principal">
+          <a class="hover:text-[#1d664e] hover:underline" href="#equipo">Equipo</a>
+          <a class="hover:text-[#1d664e] hover:underline" href="#materiales">Materiales</a>
+          <span class="hidden rounded-full border border-[#dce2da] px-3 py-1.5 sm:inline">Vista informativa</span>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio" class="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-8 sm:pb-14 lg:px-12">
+      <section
+        class="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10 lg:py-20"
+        aria-labelledby="page-title"
+      >
+        <div>
+          <p class="mb-2 text-xs font-extrabold uppercase tracking-[0.15em] text-[#1d664e]">Personas y agentes · proyecto</p>
+          <h1 id="page-title" class="max-w-[13ch] text-balance text-[clamp(2.8rem,6vw,5rem)] leading-[0.93] font-extrabold tracking-[-0.075em]">
+            Un equipo.<br /><span class="text-[#1d664e]">Distintas formas</span><br />de avanzar.
+          </h1>
+          <p class="mt-5 mb-6 max-w-2xl text-pretty text-base leading-relaxed text-[#63716b] sm:text-lg">
+            Conoce el propósito de esta mini landing y cómo presenta las responsabilidades del equipo de agentes. La información es informativa y se consulta en local; no implica que el proyecto esté desplegado o publicado.
+          </p>
+          <a class="inline-flex items-center gap-3 rounded-lg bg-[#1d664e] px-4 py-3 text-sm font-bold text-white no-underline hover:bg-[#174f3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d664e]" href="#equipo">
+            Conocer al equipo <span class="text-lg text-[#d9f36d]" aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-orb"></span>
+          <span class="hero-art-label">Colaboración en curso</span>
+        </div>
+      </section>
+
+      <section
+        class="scroll-mt-6 py-4"
+        id="equipo"
+        aria-labelledby="team-title"
+      >
+        <div class="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+          <div>
+            <p class="mb-1 text-xs font-extrabold uppercase tracking-[0.15em] text-[#1d664e]">Roster aprobado</p>
+            <h2 id="team-title" class="text-3xl font-bold tracking-[-0.05em] sm:text-4xl">Nuestro equipo</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-[#63716b]">Los 13 integrantes y sus nombres fueron confirmados por el usuario. Cada agente validó su función, descripción y limitaciones.</p>
+        </div>
+
+        <ul class="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {approvedProfiles.map((profile) => (
+            <li class="rounded-[13px] border border-[#dce2da] bg-[#fffefa] p-5">
+              <div class="mb-5 flex items-center justify-between gap-3">
+                <span class="grid size-10 place-items-center rounded-xl bg-[#dceaf2] font-extrabold text-[#315769]" aria-hidden="true">{profile.humanName.slice(0, 2).toUpperCase()}</span>
+                <span class="rounded-full bg-[#e6edcf] px-2.5 py-1 text-[0.65rem] font-extrabold text-[#496139]">Aprobado</span>
+              </div>
+              <h3 class="text-base font-bold">{profile.humanName}</h3>
+              <p class="mt-0.5 mb-3 text-xs font-bold text-[#1d664e]">{profile.role}</p>
+              <p class="text-sm text-[#58675f]">{profile.description}</p>
+              <p class="mt-3 text-xs text-[#58675f]">
+                <span class="font-bold text-[#17231f]">Limitaciones validadas:</span>{' '}
+                {profile.limitations}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="materiales" class="mt-10 grid scroll-mt-6 gap-5 rounded-2xl bg-[#eff2e9] p-5 sm:mt-12 sm:p-7 lg:grid-cols-2 lg:items-center" aria-labelledby="materials-title">
+        <div>
+          <p class="mb-1 text-xs font-extrabold uppercase tracking-[0.15em] text-[#1d664e]">Para el equipo</p>
+          <h2 id="materials-title" class="text-2xl font-bold tracking-[-0.04em]">Materiales del proyecto</h2>
+          <p class="mt-1 text-sm text-[#63716b]">Artefactos disponibles en la carpeta local del proyecto.</p>
+        </div>
+        <ul class="grid list-none gap-2 p-0 text-sm font-bold">
+          <li>
+            <a class="flex items-center justify-between gap-3 rounded-lg border border-[#dce2da] bg-[#fffefa] px-3 py-2.5 no-underline hover:border-[#1d664e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d664e]" href="/materiales/historias-de-usuario-mini-landing.docx" download>
+              <span>Historias de usuario</span><span class="shrink-0 text-xs font-medium text-[#63716b]">Descargar DOCX ↘</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center justify-between gap-3 rounded-lg border border-[#dce2da] bg-[#fffefa] px-3 py-2.5 no-underline hover:border-[#1d664e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d664e]" href="/materiales/wireframes-mini-landing.html" target="_blank" rel="noopener noreferrer">
+              <span>Wireframes y mockup <span class="sr-only">(se abre en pestaña nueva)</span></span><span class="shrink-0 text-xs font-medium text-[#63716b]">Abrir HTML ↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center justify-between gap-3 rounded-lg border border-[#dce2da] bg-[#fffefa] px-3 py-2.5 no-underline hover:border-[#1d664e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d664e]" href="/materiales/diagramas-arquitectura.md" download>
+              <span>Diagramas de arquitectura</span><span class="shrink-0 text-xs font-medium text-[#63716b]">Descargar MD ↘</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="mt-10 flex flex-col gap-1 border-t border-[#dce2da] pt-6 text-xs text-[#748078] sm:flex-row sm:justify-between sm:gap-4">
+        <span>Mini landing del equipo de agentes</span>
+        <span>Contenido informativo · consulta local</span>
+      </footer>
+    </main>
+  </body>
+</html>
